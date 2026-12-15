@@ -73,6 +73,11 @@ def create_app() -> Flask:
     def get_client_game():
         return jsonify({"exists": g.client_id in games})
 
+    @app.route("/games/current", methods=["DELETE"])
+    def delete_client_game():
+        del games[g.client_id]
+        return jsonify({"message": "Game deleted"})
+
     @app.route("/games", methods=["POST"])
     def create_client_game():
         game = create_game()
